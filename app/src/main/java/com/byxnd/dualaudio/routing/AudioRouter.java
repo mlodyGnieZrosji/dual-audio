@@ -26,7 +26,7 @@ public final class AudioRouter {
     private static final int GET_DEVICES_OUTPUTS = 2;
     private static final int FALLBACK_MEDIA_STRATEGY_ID = 0;
 
-    private static final int[] USB_TYPES = {AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_USB_DEVICE};
+   private static final int[] USB_TYPES = {AudioDeviceInfo.TYPE_BUILTIN_SPEAKER};
     private static final int[] A2DP_TYPES = {AudioDeviceInfo.TYPE_BLUETOOTH_A2DP};
 
     private final Object audioService;
