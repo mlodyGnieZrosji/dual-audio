@@ -98,7 +98,13 @@ public final class AudioRouter {
                     .append(" addr=").append(info.getAddress()).append('\n');
         }
         sb.append("current preferred devices: ").append(getPreferred());
-        return sb.toString();
+        try {
+    sb.append("\nMAX DELAY speaker ms = ").append(invoke(
+            new String[]{"getMaxAdditionalOutputDeviceDelay"},
+            toAttributes(findOutput(USB_TYPES))));
+} catch (Exception e) {
+    sb.append("\ndelay check failed: ").append(e);
+        }return sb.toString();
     }
 
     /** Finds the strategy that handles USAGE_MEDIA; falls back to id 0 as seen in dumpsys. */
